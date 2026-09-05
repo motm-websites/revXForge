@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 0 0% 96%;
+  --foreground: 0 0% 0%;
+  --border: 0 0% 86%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 0%;
+  --card-border: 0 0% 86%;
+  --primary: 8 62% 46%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 207 82% 33%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 30 20% 96%;
+  --muted-foreground: 0 0% 32%;
+  --accent: 8 62% 46%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --input: 0 0% 88%;
+  --ring: 8 62% 46%;
+  --radius: 14px;
+}
+
+.dark {
+  --background: 180 4% 6%;
+  --foreground: 40 13% 93%;
+  --border: 180 4% 17%;
+  --card: 180 5% 9%;
+  --card-foreground: 40 13% 93%;
+  --card-border: 180 4% 17%;
+  --primary: 8 62% 46%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 180 4% 35%;
+  --secondary-foreground: 40 13% 93%;
+  --muted: 180 4% 13%;
+  --muted-foreground: 180 4% 58%;
+  --accent: 8 62% 46%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 70% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --input: 180 4% 17%;
+  --ring: 8 62% 46%;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: 'Inter', sans-serif;
+  font-feature-settings: 'ss01' on, 'ss02' on;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: hsl(var(--primary) / 0.35);
+  color: hsl(var(--foreground));
+}
+
+.font-display {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+@layer utilities {
+  .container-px {
+    @apply px-5 sm:px-8 lg:px-10;
+  }
+
+  .kicker {
+    @apply inline-flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-[0.18em] text-primary;
+  }
+
+  .kicker::before {
+    content: '';
+    @apply h-[6px] w-[6px] rounded-full bg-primary;
+  }
+
+  .bg-dot-grid {
+    background-image: radial-gradient(hsl(var(--foreground) / 0.14) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .reveal {
+    animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-display text-sm font-semibold tracking-tight transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 disabled:hover:translate-y-0;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary text-primary-foreground shadow-[0_1px_0_0_rgba(255,255,255,0.15)_inset] hover:brightness-110 hover:shadow-lg active:brightness-95;
+  }
+
+  .btn-outline {
+    @apply btn border border-border bg-transparent text-foreground hover:border-primary/60 hover:text-primary hover:shadow-md;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-foreground hover:bg-foreground/5;
+  }
+
+  .btn-lg {
+    @apply h-12 px-7 text-[0.95rem];
+  }
+
+  .btn-md {
+    @apply h-11 px-5;
+  }
+
+  .btn-sm {
+    @apply h-9 px-4 text-xs;
+  }
+
+  .card-surface {
+    @apply rounded-xl border border-card-border bg-card text-card-foreground;
+  }
+
+  .eyebrow-divider {
+    @apply h-px w-10 bg-primary;
+  }
+}
